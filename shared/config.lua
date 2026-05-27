@@ -4,7 +4,7 @@ Config.FrameworkResource = Config.FrameworkResource or 'Az-Framework'
 Config.DebugJobChecks = Config.DebugJobChecks ~= false
 Config.JobName = 'farmer'
 
--- Job Center DB mapping (used for /quitjob if no framework setter is available)
+
 Config.DB = Config.DB or {
   table            = 'user_characters',
   identifierColumn = 'charid',
@@ -12,8 +12,8 @@ Config.DB = Config.DB or {
 }
 Config.UseAzFrameworkCharacter = (Config.UseAzFrameworkCharacter ~= false)
 
--- Uses Az-Framework export you provided:
--- exports['Az-Framework']:getPlayerJob(source)
+
+
 Config.GetPlayerJob = Config.GetPlayerJob or function(source)
     local ok, job = pcall(function()
         return exports[Config.FrameworkResource]:getPlayerJob(source)
@@ -30,8 +30,8 @@ Config.GetPlayerJob = Config.GetPlayerJob or function(source)
     return 'civ'
 end
 
-Config.InteractKey = Config.InteractKey or 38 -- E
-Config.ActionKey   = Config.ActionKey or 47 -- G
+Config.InteractKey = Config.InteractKey or 38 
+Config.ActionKey   = Config.ActionKey or 47 
 
 
 

@@ -1,5 +1,9 @@
 local fw = exports[Config.FrameworkResource]
 
+
+
+
+
 local function dbg(src, msg)
   if not Config.DebugJobChecks then return end
   print(("[az_farming][debug][%s] %s"):format(tostring(src), tostring(msg)))
@@ -39,9 +43,9 @@ local function takeCash(src, amount, cb)
   end)
 end
 
--- /quitjob (resign) support:
--- 1) tries framework setter if available
--- 2) falls back to DB update using oxmysql or MySQL wrapper
+
+
+
 local function getCharId(src)
   if not Config.UseAzFrameworkCharacter then return nil end
   local ok, c = pcall(function() return exports[Config.FrameworkResource]:GetPlayerCharacter(src) end)
